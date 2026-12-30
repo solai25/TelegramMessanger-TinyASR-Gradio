@@ -7,6 +7,8 @@ ffmpeg, models, test audio and caches - lives inside this folder. No GPU require
 The app exposes a local Gradio UI on `http://127.0.0.1:7860` for transcription with spoken language ID
 (`tinylid`), word timestamps, and automatic saving of JSON + TXT transcripts.
 
+Repository (private): https://github.com/solai25/TelegramMessanger-TinyASR-Gradio
+
 ## Measured results (this machine, 6 FLEURS clips per language, beam 4, 4 threads)
 
 | Language | WER | CER | RTF | Speed | LID accuracy |
@@ -92,7 +94,8 @@ docs/                   PLAN.md, PROGRESS.md, MODEL_NOTES.md, SECURITY_REPORT.md
   requirements, and the valid evaluation/benchmark JSON under `outputs/`.
 - **Ignored (recreated locally):** `.venv/`, `tools/` (Rust toolchain, built DLL, ffmpeg), `models/`,
   `samples/fleurs/`, `cache/`, `logs/`, `outputs/transcripts/`.
-- Fresh clone: run `setup.bat`, then `download_model.bat` while online, then `run.bat`.
+- Fresh clone (`git clone https://github.com/solai25/TelegramMessanger-TinyASR-Gradio.git`): run `setup.bat`,
+  then `download_model.bat` while online, then `run.bat`.
 
 ## Scripts
 

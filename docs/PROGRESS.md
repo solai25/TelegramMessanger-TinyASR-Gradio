@@ -82,7 +82,7 @@ marks; see `docs/MODEL_NOTES.md`).
 - `MODEL_MANIFEST.json` shows `verified: false` for `LICENSE`/`README.md` because they are not LFS files (no
   upstream SHA-256 to compare); their local SHA-256 is recorded.
 - Pillow advisory as above; ffmpeg build is GPLv3 (external process, not linked).
-- Git repo at project root (branch `main`, private GitHub `TinyASR`). Tracked: source, docs, tests, batch files,
+- Git repo at project root (branch `main`, private GitHub `solai25/TelegramMessanger-TinyASR-Gradio`, formerly `TinyASR`). Tracked: source, docs, tests, batch files,
   `vendor/tinyasr/` snapshot (patched `Cargo.toml`; nested `.git` moved to untracked `cache/vendor_tinyasr.git`).
   Ignored: `.venv/`, `tools/`, `models/`, `samples/fleurs/`, `cache/`, `logs/`, `outputs/transcripts/`.
 
