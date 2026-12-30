@@ -20,21 +20,98 @@ Small sample (6 clips each, 61-62 s audio per language); not a replacement for t
 Tamil WER is inflated by word-segmentation differences (sandhi joining/splitting); see `docs/MODEL_NOTES.md`.
 Source JSON: `outputs/eval/fleurs_eval_20261230-100210_5d82.json`.
 
-## Quick start (Windows, PowerShell or cmd)
+## Installation (Windows)
+
+### Requirements
+
+- **Windows 10/11 x64** with the built-in Command Prompt or PowerShell.
+- **Python 3.12 (64-bit)** installed. `setup.bat` runs `py -3.12` if the Windows `py` launcher exists,
+  otherwise `python` on `PATH`. Tested with Python 3.12.4.
+- **Git** (only to clone the repository). A downloaded ZIP extracted to a folder works too.
+- **Internet access** for steps 1-3 below. After that the app runs fully offline.
+- **~3 GB free disk space** for the full dev install (about 1.7 GB without the optional Playwright
+  Chromium browser): `.venv` ~440 MB, `tools/` ~1.1 GB (Rust toolchain, built DLL, ffmpeg),
+  `models/` + unpacked cache ~150 MB, Playwright Chromium ~0.8 GB optional.
+- **No GPU/CUDA** and **no Visual Studio Build Tools** needed (CPU-only; Rust uses the GNU host).
+- **No administrator rights** needed: everything - Python packages, Rust toolchain, DLL, ffmpeg,
+  models, caches, test audio - is installed inside the project folder.
+
+### Steps
+
+**1. Clone the repository** (private - sign in as a collaborator or use a token/SSH):
 
 ```bat
-setup.bat            :: 1. venv + pinned deps + project-local Rust + build DLL + local ffmpeg
-download_model.bat   :: 2. while online: models (hash-verified) + FLEURS test clips into the project
-run.bat              :: 3. offline from here on: UI at http://127.0.0.1:7860
+git clone https://github.com/solai25/TelegramMessanger-TinyASR-Gradio.git
+cd TelegramMessanger-TinyASR-Gradio
 ```
 
-- Requires Python 3.12 (3.10-3.12 supported) on the machine, internet only for steps 1-2, and about 3 GB
-  of disk for the full dev install (`.venv` ~440 MB, `tools/` ~1.1 GB incl. Rust toolchain + ffmpeg,
-  `models/` + unpacked cache ~150 MB, Playwright Chromium ~0.8 GB optional).
-- `run.bat` opens the browser automatically. Environment overrides: `TINYASR_PORT` (default `7860`),
-  `TINYASR_INBROWSER=0` to suppress browser launch.
-- Optional browser e2e browser install (network, setup time only):
-  `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\setup_e2e.ps1`
+**2. Run setup** (online, first run only; takes several minutes):
+
+```bat
+setup.bat
+```
+
+Or `.\setup.bat` in PowerShell. It runs five steps and prints `Setup OK.` at the end:
+
+1. Creates the project-local virtual environment `.venv`.
+2. Installs pinned Python dependencies from `requirements.txt` + `requirements-dev.txt`.
+3. Installs the project-local Rust toolchain into `tools\rust`.
+4. Builds `tools\native\tinyasr.dll` from `vendor/tinyasr` and verifies C API v10.
+5. Installs `ffmpeg.exe` into `tools\ffmpeg\bin` (copies an existing system ffmpeg if present,
+   otherwise downloads a Windows build).
+
+Safe to re-run: an existing `.venv` is reused and the DLL is rebuilt.
+
+**3. Download the models and test audio** (online, ~87 MB):
+
+```bat
+download_model.bat
+```
+
+Downloads the 5 runtime files (78.68 MB) at pinned Hugging Face revision
+`0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239` into `models\TelegramMessenger__TinyASR\models\`,
+checks their SHA-256 against the upstream digests, records them in `MODEL_MANIFEST.json`, and fetches
+the 12 FLEURS test clips + references into `samples\fleurs\`. Re-run it while online to re-verify.
+
+**4. Check the installation** (offline):
+
+```powershell
+.\.venv\Scripts\python.exe scripts\check_env.py
+.\.venv\Scripts\python.exe scripts\smoke_asr.py samples\fleurs\en\1003119935936341070.wav --lang auto
+```
+
+`check_env.py` should end with `Environment OK.`; the smoke test should print an English transcript and
+save it under `outputs\transcripts\`. For the full test suite (offline, ~15 s) run `run_tests.bat`:
+the Playwright e2e test runs only if Chromium is installed; to add it once (online), run
+`powershell -NoProfile -ExecutionPolicy Bypass -File scripts\setup_e2e.ps1`.
+
+**5. Run the app** (offline):
+
+```bat
+run.bat
+```
+
+Opens `http://127.0.0.1:7860` in your browser. Keep the console window open; press `Ctrl+C` there to
+stop. If run from PowerShell use `.\run.bat`.
+
+### Environment overrides
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `TINYASR_PORT` | `7860` | Port for the local UI (`127.0.0.1` only) |
+| `TINYASR_INBROWSER` | `1` | Set to `0` to suppress automatic browser launch |
+
+Example: `set TINYASR_PORT=7861` (cmd) or `$env:TINYASR_PORT=7861` (PowerShell) before `run.bat`.
+
+### Install troubleshooting
+
+- **`setup.bat` fails creating `.venv`**: verify `py -3.12 --version` (or `python --version`) reports
+  Python 3.12 64-bit. If you have an older 3.10/3.11 instead, install Python 3.12 or point the venv
+  command in `setup.bat` at your interpreter.
+- **`download_model.bat` fails**: it needs internet and `setup.bat` to have run first; fix the
+  connection and re-run it. Files are only written to `models\`, `samples\fleurs\` and `cache\hf`.
+- **Port already in use**: set `TINYASR_PORT` (see above).
+- **Uninstall**: delete the project folder. Nothing was installed system-wide.
 
 ### UI usage
 
@@ -94,8 +171,7 @@ docs/                   PLAN.md, PROGRESS.md, MODEL_NOTES.md, SECURITY_REPORT.md
   requirements, and the valid evaluation/benchmark JSON under `outputs/`.
 - **Ignored (recreated locally):** `.venv/`, `tools/` (Rust toolchain, built DLL, ffmpeg), `models/`,
   `samples/fleurs/`, `cache/`, `logs/`, `outputs/transcripts/`.
-- Fresh clone (`git clone https://github.com/solai25/TelegramMessanger-TinyASR-Gradio.git`): run `setup.bat`,
-  then `download_model.bat` while online, then `run.bat`.
+- Fresh clone: follow [Installation](#installation-windows) above (`setup.bat` -> `download_model.bat` -> `run.bat`).
 
 ## Scripts
 
