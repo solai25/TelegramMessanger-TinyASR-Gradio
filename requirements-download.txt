@@ -1,0 +1,2 @@
+# Used ONLY by scripts/download_model.py (network-side intake). Never imported by app/.
+huggingface_hub==2.8.0

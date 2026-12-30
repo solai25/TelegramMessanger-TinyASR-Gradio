@@ -1,0 +1,1 @@
+"""TinyASR local app package."""

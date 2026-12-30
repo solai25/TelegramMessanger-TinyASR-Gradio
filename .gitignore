@@ -1,0 +1,43 @@
+# ---------------------------------------------------------------------------
+# Local-only artifacts: everything below is recreated by setup.bat /
+# download_model.bat or generated at runtime. See README.md.
+# ---------------------------------------------------------------------------
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Project-local tools & caches (Rust toolchain, built DLL, ffmpeg, models
+# unpacked cache, Gradio/HF/pip caches, Playwright Chromium, audit downloads)
+tools/
+cache/
+
+# Downloaded model weights (restored by download_model.bat, SHA-256 verified)
+models/
+
+# Downloaded FLEURS test clips + references (restored by download_model.bat)
+samples/fleurs/
+
+# Logs and per-run transcripts (unique files written by the app)
+logs/
+outputs/transcripts/
+*.log
+
+# Stale pre-fix evaluation with a broken Tamil normalizer (see docs/MODEL_NOTES.md)
+outputs/eval/fleurs_eval_20261230-095215_0349.json
+
+# Vendored Rust build output (upstream Cargo.toml, patched: +cdylib crate type)
+vendor/tinyasr/target/
+
+# OS / editors / local secrets
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.env
+.env.*
