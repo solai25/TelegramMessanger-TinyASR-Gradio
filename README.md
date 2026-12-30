@@ -7,7 +7,7 @@ ffmpeg, models, test audio and caches - lives inside this folder. No GPU require
 The app exposes a local Gradio UI on `http://127.0.0.1:7860` for transcription with spoken language ID
 (`tinylid`), word timestamps, and automatic saving of JSON + TXT transcripts.
 
-Repository (private): https://github.com/solai25/TelegramMessanger-TinyASR-Gradio
+Repository (public): https://github.com/solai25/TelegramMessanger-TinyASR-Gradio
 
 ## Measured results (this machine, 6 FLEURS clips per language, beam 4, 4 threads)
 
@@ -38,7 +38,7 @@ Source JSON: `outputs/eval/fleurs_eval_20261230-100210_5d82.json`.
 
 ### Steps
 
-**1. Clone the repository** (private - sign in as a collaborator or use a token/SSH):
+**1. Clone the repository** (public - sign in as a collaborator or use a token/SSH):
 
 ```bat
 git clone https://github.com/solai25/TelegramMessanger-TinyASR-Gradio.git
